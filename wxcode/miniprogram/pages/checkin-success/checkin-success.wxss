@@ -1,0 +1,23 @@
+.page { min-height: 100vh; background: linear-gradient(175deg, #2d7a4f 0%, #1e5233 100%); color: #fff; position: relative; padding-bottom: 80rpx; }
+.close-btn { position: absolute; top: calc(20rpx + env(safe-area-inset-top)); left: 40rpx; color: rgba(255,255,255,0.8); font-size: 40rpx; z-index: 2; }
+
+.success-head { text-align: center; padding: 80rpx 40rpx 40rpx; }
+.check-ring { width: 192rpx; height: 192rpx; border-radius: 50%; background: rgba(255,255,255,0.15); border: 4rpx solid rgba(255,255,255,0.3); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 32rpx; }
+.check-inner { width: 136rpx; height: 136rpx; border-radius: 50%; background: #fff; color: var(--brand); font-size: 72rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.succ-title { font-size: 52rpx; font-weight: 700; letter-spacing: -1rpx; }
+.succ-sub { font-size: 26rpx; opacity: 0.75; margin-top: 12rpx; }
+
+.receipt { margin: 0 40rpx; background: #fff; color: var(--ink); border-radius: 32rpx; padding: 40rpx; }
+.receipt-title { font-size: 30rpx; font-weight: 600; }
+.receipt-sub { font-size: 22rpx; color: var(--ink-3); margin-top: 4rpx; }
+.receipt-div { margin: 28rpx 0; }
+.r-row { display: flex; justify-content: space-between; padding: 12rpx 0; }
+.r-k { font-size: 24rpx; color: var(--ink-3); }
+.r-v { font-size: 24rpx; font-weight: 500; }
+.r-hour-row { display: flex; justify-content: space-between; align-items: center; }
+.hour-big { font-size: 52rpx; font-weight: 700; color: var(--brand); }
+.hour-unit { font-size: 22rpx; color: var(--ink-3); font-weight: 400; }
+.qr-pic { width: 112rpx; height: 112rpx; background: repeating-linear-gradient(45deg, var(--ink) 0 4rpx, transparent 4rpx 10rpx), repeating-linear-gradient(-45deg, var(--ink) 0 4rpx, transparent 4rpx 10rpx); border-radius: 12rpx; }
+
+.actions { padding: 48rpx 40rpx 0; }
+.back-home { text-align: center; margin-top: 28rpx; font-size: 24rpx; opacity: 0.75; }

@@ -1,0 +1,49 @@
+<view class="page">
+  <picker bindchange="onPickActivity" value="0" range="{{activities}}" range-key="title">
+    <view class="card">
+      <view class="row">
+        <view class="placeholder" style="width: 96rpx; height: 96rpx;">AC</view>
+        <view class="flex1" style="margin-left: 20rpx;">
+          <view class="t-sub">关联活动（点击切换）</view>
+          <view class="t-h2" style="margin-top: 4rpx;">{{activityTitle}}</view>
+          <view class="t-sub" style="margin-top: 4rpx;" wx:if="{{activityDate}}">{{activityDate}} · {{activityHours}} 学时</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+  </picker>
+
+  <view class="field-label">实践心得 <text class="count">({{text.length}}/500)</text></view>
+  <view class="card">
+    <textarea class="text-area" value="{{text}}" bindinput="onTextInput" maxlength="500"
+              placeholder="请记录你的实践心得..." auto-height />
+  </view>
+
+  <view class="field-label">现场照片 <text class="count">({{photos.length}}/9)</text></view>
+  <view class="card">
+    <view class="photo-grid">
+      <view wx:for="{{photos}}" wx:key="url" class="photo-item-wrap">
+        <image class="photo-img" src="{{item.url}}" mode="aspectFill" bindtap="onPreviewPhoto" data-i="{{index}}"/>
+        <view class="photo-del" catchtap="onRemovePhoto" data-i="{{index}}">×</view>
+      </view>
+      <view wx:if="{{photos.length < 9}}" class="photo-add" bindtap="onAddPhoto">
+        <image class="ic ic-40" src="/assets/icons/camera-ink-3.svg"/>
+        <text class="t-sub">添加照片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="field-label">标签</view>
+  <view class="card">
+    <view class="row gap-8" style="flex-wrap: wrap;">
+      <view wx:for="{{tags}}" wx:key="*this" class="chip chip-brand" bindtap="onRemoveTag" data-i="{{index}}">{{item}} ×</view>
+      <view class="chip chip-neutral" bindtap="onAddTag">+ 添加</view>
+    </view>
+  </view>
+
+  <view style="height: 200rpx;"></view>
+
+  <view class="footer-bar">
+    <button class="btn btn-primary btn-full btn-lg" bindtap="onSubmit">提交实践报告</button>
+  </view>
+</view>

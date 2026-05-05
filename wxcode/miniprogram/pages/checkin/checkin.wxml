@@ -1,0 +1,76 @@
+<view class="page">
+  <!-- 真实地图 -->
+  <view class="map-wrap" wx:if="{{current}}">
+    <map
+      id="ck-map"
+      class="map"
+      latitude="{{mapCenter.lat}}"
+      longitude="{{mapCenter.lng}}"
+      scale="16"
+      markers="{{markers}}"
+      circles="{{circles}}"
+      show-location="{{true}}"
+      enable-zoom="{{true}}"
+      enable-scroll="{{true}}"
+    ></map>
+
+    <!-- 距离提示浮层（必须用 cover-view 才能盖在 map 上方）-->
+    <cover-view class="distance-tip {{inRange ? 'tip-ok' : 'tip-warn'}}" wx:if="{{distanceM !== null}}">
+      <cover-view wx:if="{{inRange}}">✓ 你在签到范围内 · 距目标 {{distanceM}}m</cover-view>
+      <cover-view wx:else>⚠ 超出围栏 · 请靠近签到点（当前距离 {{distanceM}}m）</cover-view>
+    </cover-view>
+    <cover-view class="distance-tip tip-warn" wx:else>
+      <cover-view>点击右下角"重新定位"获取你的位置</cover-view>
+    </cover-view>
+
+    <!-- 重新定位按钮 -->
+    <cover-view class="refresh-btn" bindtap="onRefreshLocation">
+      <cover-image src="/assets/icons/location-brand.svg"/>
+    </cover-view>
+  </view>
+
+  <view class="map-wrap" wx:else>
+    <view class="empty">
+      <text>还没有可签到的活动</text>
+      <text class="t-sub" style="margin-top: 12rpx;">请先到"活动"页报名</text>
+    </view>
+  </view>
+
+  <view class="sheet">
+    <view class="handle"></view>
+
+    <!-- 活动选择器（如果报名多个活动）-->
+    <picker wx:if="{{activities.length > 1}}" bindchange="onPickActivity" value="{{currentIdx}}" range="{{activities}}" range-key="title">
+      <view class="t-sub link" style="margin-bottom: 12rpx;">切换活动 ▾</view>
+    </picker>
+
+    <view class="row gap-8" style="margin-bottom: 16rpx;" wx:if="{{current}}">
+      <view class="chip chip-brand"><view class="chip-dot"></view>{{current.status}}</view>
+      <view class="chip chip-neutral"><image class="ic ic-20" src="/assets/icons/clock-ink-2.svg"/> {{current.time}}</view>
+    </view>
+    <view class="t-title">{{current.title || '—'}}</view>
+    <view class="t-sub" style="margin-top: 8rpx;" wx:if="{{current}}">
+      {{current.location}} · 半径 {{current.geoRadius || 100}}m 内有效
+    </view>
+
+    <view class="mode-toggle">
+      <view class="mode-item {{mode === 'qr' ? 'mode-active' : ''}}" bindtap="onMode" data-m="qr">
+        <image class="ic ic-28" src="/assets/icons/qr-{{mode === 'qr' ? 'brand' : 'ink-2'}}.svg"/>
+        <text>扫码签到</text>
+      </view>
+      <view class="mode-item {{mode === 'location' ? 'mode-active' : ''}}" bindtap="onMode" data-m="location">
+        <image class="ic ic-28" src="/assets/icons/location-{{mode === 'location' ? 'brand' : 'ink-2'}}.svg"/>
+        <text>手动输入</text>
+      </view>
+    </view>
+
+    <button wx:if="{{mode === 'qr'}}" class="btn btn-primary btn-full btn-lg" bindtap="onScan" disabled="{{!current}}">
+      <image class="ic ic-32" src="/assets/icons/scan-white.svg" style="margin-right: 12rpx;"/>打开扫码
+    </button>
+    <button wx:else class="btn btn-primary btn-full btn-lg" bindtap="onConfirm" disabled="{{!current}}">
+      <image class="ic ic-32" src="/assets/icons/check-white.svg" style="margin-right: 12rpx;"/>输入活动码
+    </button>
+
+    <view class="sheet-note">签到后将自动记录活动学时，不可重复签到</view>
+  </view>
+</view>

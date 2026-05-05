@@ -1,0 +1,59 @@
+<view class="page" wx:if="{{activity}}">
+  <view class="cover-wrap">
+    <view class="placeholder cover">ACTIVITY COVER</view>
+    <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="nav-btn" bindtap="onBack">←</view>
+      <view class="nav-btn" bindtap="onMore">⋯</view>
+    </view>
+    <view class="cover-chips">
+      <view class="chip chip-dark">{{activity.status}}</view>
+      <view class="chip chip-dark">{{activity.category}}</view>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="t-title">{{activity.title}}</view>
+    <view class="t-sub" style="margin-top: 8rpx;">{{activity.org}}</view>
+
+    <view class="info-grid">
+      <view class="info-cell">
+        <view class="info-k">时间</view>
+        <view class="info-v num">{{activity.date}}</view>
+        <view class="info-s">{{activity.time}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-k">地点</view>
+        <view class="info-v">{{activity.location}}</view>
+        <view class="info-s">距离 {{activity.distance}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-k">认定学时</view>
+        <view class="info-v num">{{activity.hours}}.0</view>
+        <view class="info-s">学时 · {{activity.category}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-k">报名情况</view>
+        <view class="info-v num">{{activity.signed}} / {{activity.capacity}}</view>
+        <view class="info-s">剩 {{activity.capacity - activity.signed}} 席位</view>
+      </view>
+    </view>
+
+    <view class="t-h2" style="margin-top: 40rpx;">活动说明</view>
+    <view class="t-body" style="margin-top: 12rpx;">{{activity.desc || '暂无说明'}}本次活动旨在培养学生劳动意识与集体协作能力，由团委统一记录学时。请按时到达活动地点，并在规定的地理围栏内完成签到。</view>
+
+    <view class="t-h2" style="margin-top: 40rpx;">活动地点</view>
+    <view class="map-placeholder" bindtap="onViewLocation">
+      <view class="map-pin"></view>
+      <view class="map-label row gap-8" style="justify-content: center;"><image class="ic ic-24" src="/assets/icons/location-ink-2.svg"/><text>{{activity.location}}（点击查看）</text></view>
+    </view>
+  </view>
+
+  <view class="cta-bar">
+    <view class="cta-fav" bindtap="onFav">
+      <image class="ic ic-28" src="/assets/icons/star-{{faved ? 'accent' : 'ink-3'}}.svg"/>
+      <text style="font-size: 20rpx;">{{faved ? '已收藏' : '收藏'}}</text>
+    </view>
+    <button class="btn btn-ghost" style="margin-right: 16rpx;" bindtap="onConsult">咨询</button>
+    <button class="btn btn-primary btn-full" bindtap="onSign">{{activity.enrolled ? '立即签到' : '立即报名'}}</button>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+.page { min-height: 100vh; background: var(--bg); padding: 24rpx 32rpx; }
+.section-label { font-size: 22rpx; font-weight: 600; color: var(--ink-3); margin: 24rpx 4rpx 12rpx; letter-spacing: 1rpx; }
+.card { background: #fff; border-radius: 24rpx; border: 1rpx solid var(--line); }
+.field { padding: 28rpx 28rpx; display: flex; justify-content: space-between; align-items: center; border-bottom: 1rpx solid var(--line); font-size: 26rpx; }
+.field:last-child { border-bottom: none; }
+.f-k { color: var(--ink-2); }
+.f-v { color: var(--ink); font-weight: 500; }
+.f-input { text-align: right; font-weight: 500; color: var(--ink); max-width: 440rpx; }
+.chevron { color: var(--ink-3); margin-left: 8rpx; }
+.desc-area { width: 100%; min-height: 200rpx; padding: 20rpx; font-size: 26rpx; line-height: 1.7; background: var(--bg); border-radius: 16rpx; }
+
+.footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1rpx solid var(--line); padding: 24rpx 32rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); display: flex; gap: 20rpx; }

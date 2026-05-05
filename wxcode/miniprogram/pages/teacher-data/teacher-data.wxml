@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="row gap-8" style="padding: 20rpx 32rpx;">
+    <view wx:for="{{ranges}}" wx:key="*this" bindtap="onRange" data-r="{{item}}"
+          class="range-pill {{current === item ? 'range-on' : ''}}">{{item}}</view>
+  </view>
+
+  <view class="kpi-grid">
+    <view class="card kpi-card">
+      <view class="t-sub">累计学时</view>
+      <view class="kpi-v num">18,420</view>
+      <view class="kpi-delta kpi-up">↑ 12.5% vs 上月</view>
+    </view>
+    <view class="card kpi-card">
+      <view class="t-sub">活跃学生</view>
+      <view class="kpi-v num">1,287</view>
+      <view class="kpi-delta kpi-up">↑ 8.2%</view>
+    </view>
+    <view class="card kpi-card">
+      <view class="t-sub">活动场次</view>
+      <view class="kpi-v num">96</view>
+      <view class="kpi-delta kpi-down">↓ 3.1%</view>
+    </view>
+    <view class="card kpi-card">
+      <view class="t-sub">平均学时</view>
+      <view class="kpi-v num">14.3</view>
+      <view class="kpi-delta kpi-up">↑ 4.6%</view>
+    </view>
+  </view>
+
+  <view class="section-label">活动类别分布</view>
+  <view class="card">
+    <view class="row" style="align-items: center; gap: 40rpx;">
+      <view class="donut" style="background: conic-gradient(#2d7a4f 0 45%, #5aa77a 45% 70%, #d68b3c 70% 88%, #c4a8d8 88% 96%, #e8d680 96% 100%);">
+        <view class="donut-inner">
+          <view style="font-size: 40rpx; font-weight: 700;" class="num">18420</view>
+          <view class="t-sub">总学时</view>
+        </view>
+      </view>
+      <view class="flex1">
+        <view wx:for="{{ring}}" wx:key="k" class="legend-row">
+          <view class="legend-dot" style="background: {{item.color}};"></view>
+          <view class="flex1">{{item.k}}</view>
+          <view class="num" style="font-weight: 600;">{{item.v}}%</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-label">学院学时排行</view>
+  <view class="card" style="padding: 8rpx 28rpx;">
+    <view wx:for="{{colleges}}" wx:key="name" class="rank-row">
+      <view class="rank-num num">{{index + 1}}</view>
+      <view class="flex1" style="margin-left: 16rpx;">
+        <view class="row between" style="margin-bottom: 8rpx;">
+          <view style="font-size: 26rpx; font-weight: 500;">{{item.name}}</view>
+          <view class="num" style="font-size: 22rpx; color: var(--brand); font-weight: 600;">{{item.hours}} 学时</view>
+        </view>
+        <view class="rank-bar">
+          <view class="rank-bar-fill" style="width: {{item.progress}}%;"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view style="height: 40rpx;"></view>
+</view>

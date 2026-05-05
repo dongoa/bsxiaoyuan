@@ -1,0 +1,227 @@
+<view class="page">
+  <view class="hero hero-wrap" style="padding-top: {{statusBarHeight}}px;">
+    <view style="height: {{capsuleSpacer}}rpx;"></view>
+    <view style="padding: 16rpx 40rpx 0;">
+      <view class="t-title" style="color: #fff;">个人中心</view>
+    </view>
+    <view class="row" style="padding: 32rpx 40rpx 80rpx; gap: 28rpx;">
+      <view class="avatar-big avatar-{{role}}">{{user.name[0]}}</view>
+      <view class="flex1">
+        <view class="u-name">{{user.name}}</view>
+        <view class="u-sub">{{roleLabel}}<text wx:if="{{user.college}}"> · {{user.college}}</text></view>
+        <view class="row gap-8" style="margin-top: 12rpx; flex-wrap: wrap;">
+          <view wx:if="{{user.studentNo}}" class="chip chip-dark">{{user.studentNo}}</view>
+          <view wx:if="{{user.className}}" class="chip chip-dark">{{user.className}}</view>
+          <view class="chip chip-dark">{{roleLabel}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-wrap">
+
+    <!-- 角色切换（所有角色可见）-->
+    <view class="card role-card" bindtap="onSwitchRole" style="margin-top: -60rpx;">
+      <view class="row between">
+        <view class="row gap-12">
+          <view class="role-ic"><image class="ic ic-36" src="/assets/icons/filter-brand.svg"/></view>
+          <view>
+            <view style="font-size: 26rpx; font-weight: 600;">切换身份（答辩演示）</view>
+            <view class="t-sub" style="margin-top: 4rpx;">当前：{{roleLabel}}</view>
+          </view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+
+    <!-- ============ 学生视图 ============ -->
+    <block wx:if="{{role === 'student'}}">
+      <view class="card">
+        <view class="row between">
+          <view>
+            <view class="t-sub">本学期累计学时</view>
+            <view class="row" style="align-items: baseline; gap: 6rpx; margin-top: 8rpx;">
+              <text class="num" style="font-size: 60rpx; font-weight: 700; letter-spacing: -1rpx;">{{user.totalHours}}</text>
+              <text class="t-sub">/ {{user.requiredHours}}</text>
+            </view>
+          </view>
+          <view class="ring-lg" style="background: conic-gradient(var(--brand) 0% {{percent}}%, var(--line) {{percent}}% 100%);">
+            <view class="ring-lg-inner num">{{percent}}%</view>
+          </view>
+        </view>
+        <view class="cat-legend" wx:if="{{categories.length}}">
+          <view wx:for="{{categories}}" wx:key="k" class="col" style="gap: 4rpx;">
+            <view class="row gap-8" style="gap: 8rpx;">
+              <view class="dot" style="background: {{item.color || '#2d7a4f'}};"></view>
+              <text class="t-sub">{{item.k}}</text>
+            </view>
+            <text class="num" style="font-size: 26rpx; font-weight: 600; margin-left: 24rpx;">{{item.v}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card" style="padding: 0;">
+        <view class="menu-row" bindtap="onViewAllRecords">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/doc-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">实践记录</view>
+            <view class="menu-s">报名 / 签到 / 学时全过程</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="goFavorites">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/star-accent.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">我的收藏</view>
+            <view class="menu-s">收藏的活动列表</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+
+      <view class="card" style="padding: 0;">
+        <view class="row between" style="padding: 28rpx 32rpx;">
+          <text class="t-h2">最近实践记录</text>
+          <text class="t-sub link" bindtap="onViewAllRecords">查看全部 →</text>
+        </view>
+        <view wx:for="{{records}}" wx:key="id" class="rec-row" bindtap="onTapRecord" data-id="{{item.activityId}}">
+          <view class="date-box">
+            <view class="num date-d">{{item.date}}</view>
+            <view class="date-m">04月</view>
+          </view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view style="font-size: 26rpx; font-weight: 500;">{{item.title}}</view>
+            <view class="row gap-8" style="margin-top: 8rpx;">
+              <view class="chip chip-{{item.status === '已认定' ? 'brand' : 'accent'}}">{{item.status}}</view>
+              <text class="num t-sub">+{{item.hours}} 学时</text>
+            </view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view wx:if="{{records.length === 0}}" style="padding: 60rpx; text-align: center; color: var(--ink-3); font-size: 24rpx;">还没有实践记录，去参加活动吧</view>
+      </view>
+    </block>
+
+    <!-- ============ 教师视图 ============ -->
+    <block wx:if="{{role === 'teacher'}}">
+      <view class="card">
+        <view class="t-h2" style="margin-bottom: 16rpx;">教学统计</view>
+        <view class="kpi-grid">
+          <view class="kpi-mini">
+            <view class="kpi-v num">{{teacherStats.activities}}</view>
+            <view class="kpi-l">活动数</view>
+          </view>
+          <view class="kpi-mini">
+            <view class="kpi-v num">{{teacherStats.ongoing}}</view>
+            <view class="kpi-l">进行中</view>
+          </view>
+          <view class="kpi-mini">
+            <view class="kpi-v num" style="color: var(--accent);">{{teacherStats.pendingReviews}}</view>
+            <view class="kpi-l">待评阅</view>
+          </view>
+          <view class="kpi-mini">
+            <view class="kpi-v num">{{teacherStats.totalCheckins}}</view>
+            <view class="kpi-l">累计签到</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card" style="padding: 0;">
+        <view class="menu-row" bindtap="goTeacherDashboard">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/chart-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">教师工作台</view>
+            <view class="menu-s">总览 / 周趋势 / 待评阅</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="goPublish">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/plus-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">发布新活动</view>
+            <view class="menu-s">创建劳动教育实践活动</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="goReview">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/doc-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">成果评阅</view>
+            <view class="menu-s">打分与评语</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="goAttendance">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/users-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">考勤名单</view>
+            <view class="menu-s">查看签到与生成签到码</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- ============ 管理员视图 ============ -->
+    <block wx:if="{{role === 'admin'}}">
+      <view class="card">
+        <view class="t-h2" style="margin-bottom: 16rpx;">系统概览</view>
+        <view class="kpi-grid">
+          <view class="kpi-mini">
+            <view class="kpi-v num">{{adminOverview.students || 0}}</view>
+            <view class="kpi-l">学生</view>
+          </view>
+          <view class="kpi-mini">
+            <view class="kpi-v num">{{adminOverview.teachers || 0}}</view>
+            <view class="kpi-l">教师</view>
+          </view>
+          <view class="kpi-mini">
+            <view class="kpi-v num">{{adminOverview.activities || 0}}</view>
+            <view class="kpi-l">活动</view>
+          </view>
+          <view class="kpi-mini">
+            <view class="kpi-v num" style="color: var(--accent);">{{adminOverview.pending || 0}}</view>
+            <view class="kpi-l">待评阅</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card" style="padding: 0;">
+        <view class="menu-row" bindtap="goAdminDashboard">
+          <view class="menu-ic menu-ic-dark"><image class="ic ic-36" src="/assets/icons/chart-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">管理员工作台</view>
+            <view class="menu-s">全局统计与管理入口</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="goUsers">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/users-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">用户管理</view>
+            <view class="menu-s">新增 / 批量导入 / 删除</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="goPermissions">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/filter-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">权限控制</view>
+            <view class="menu-s">三角色权限矩阵</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="goMaintenance">
+          <view class="menu-ic"><image class="ic ic-36" src="/assets/icons/doc-brand.svg"/></view>
+          <view class="flex1" style="margin-left: 20rpx;">
+            <view class="menu-t">系统维护</view>
+            <view class="menu-s">系统信息 / 数据表 / 重置</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </block>
+
+  </view>
+  <view class="tabbar-safe"></view>
+</view>

@@ -1,0 +1,81 @@
+<view class="page">
+  <view style="height: {{statusBarHeight}}px; background: #1e5233;"></view>
+  <view class="hero">
+    <view style="height: {{capsuleSpacer}}rpx;"></view>
+    <view class="row" style="padding: 16rpx 40rpx 0; gap: 24rpx;">
+      <view class="avatar-big">{{user.name[0]}}</view>
+      <view class="flex1">
+        <view class="t-label" style="color: rgba(255,255,255,0.7);">系统管理员 · 工作台</view>
+        <view class="u-name">{{user.name}}</view>
+        <view class="t-sub" style="color: rgba(255,255,255,0.7); margin-top: 4rpx;">全局权限 · ID #{{user.id}}</view>
+      </view>
+    </view>
+    <view class="row" style="padding: 32rpx 40rpx 48rpx; gap: 20rpx;">
+      <view class="kpi"><view class="kpi-v num">{{overview.students || 0}}</view><view class="kpi-l">学生</view></view>
+      <view class="kpi"><view class="kpi-v num">{{overview.teachers || 0}}</view><view class="kpi-l">教师</view></view>
+      <view class="kpi"><view class="kpi-v num">{{overview.activities || 0}}</view><view class="kpi-l">活动</view></view>
+      <view class="kpi"><view class="kpi-v num">{{overview.checkins || 0}}</view><view class="kpi-l">签到</view></view>
+    </view>
+  </view>
+
+  <view class="content">
+    <!-- 4 个管理入口 -->
+    <view class="actions-grid">
+      <view class="act-card" bindtap="goUsers">
+        <view class="act-ic"><image class="ic ic-40" src="/assets/icons/users-brand.svg"/></view>
+        <view class="act-t">用户管理</view>
+        <view class="act-s">新增 / 批量导入 / 删除</view>
+      </view>
+      <view class="act-card" bindtap="goPermissions">
+        <view class="act-ic act-ic-accent"><image class="ic ic-40" src="/assets/icons/filter-accent.svg"/></view>
+        <view class="act-t">权限控制</view>
+        <view class="act-s">三角色权限矩阵</view>
+      </view>
+      <view class="act-card" bindtap="goMaintenance">
+        <view class="act-ic act-ic-dark"><image class="ic ic-40" src="/assets/icons/doc-white.svg"/></view>
+        <view class="act-t">系统维护</view>
+        <view class="act-s">版本 / 数据 / 重置</view>
+      </view>
+      <view class="act-card" bindtap="goStats">
+        <view class="act-ic"><image class="ic ic-40" src="/assets/icons/chart-brand.svg"/></view>
+        <view class="act-t">全局统计</view>
+        <view class="act-s">学院排行 / 学时分布</view>
+      </view>
+    </view>
+
+    <!-- 最近系统活动（简化：按时间列最近 5 条签到/成果提交汇总）-->
+    <view class="t-h2" style="margin: 24rpx 8rpx 16rpx;">系统概览</view>
+    <view class="info-list">
+      <view class="info-row">
+        <text class="info-k">已注册用户</text>
+        <text class="info-v num">{{overview.students || 0}} 学生 · {{overview.teachers || 0}} 教师</text>
+      </view>
+      <view class="info-row">
+        <text class="info-k">已发布活动</text>
+        <text class="info-v num">{{overview.activities || 0}} 个</text>
+      </view>
+      <view class="info-row">
+        <text class="info-k">累计签到次数</text>
+        <text class="info-v num">{{overview.checkins || 0}} 次</text>
+      </view>
+      <view class="info-row">
+        <text class="info-k">成果提交</text>
+        <text class="info-v num">{{overview.submissions || 0}} 份 · 待评阅 {{overview.pending || 0}}</text>
+      </view>
+    </view>
+
+    <!-- 切换身份 -->
+    <view class="card role-card" bindtap="onSwitchRole" style="margin-top: 32rpx;">
+      <view class="row between">
+        <view class="row gap-12">
+          <view class="role-ic"><image class="ic ic-36" src="/assets/icons/filter-brand.svg"/></view>
+          <view>
+            <view style="font-size: 26rpx; font-weight: 600;">切换身份（答辩演示）</view>
+            <view class="t-sub" style="margin-top: 4rpx;">当前：系统管理员</view>
+          </view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+  </view>
+</view>

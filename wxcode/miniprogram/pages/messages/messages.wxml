@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="top">
+    <view class="row between" style="margin-bottom: 16rpx;">
+      <text class="t-h2">消息</text>
+      <text class="t-sub link" bindtap="onReadAll">全部已读</text>
+    </view>
+    <view class="row gap-8" style="flex-wrap: wrap;">
+      <view wx:for="{{filters}}" wx:key="*this" bindtap="onFilter" data-f="{{item}}"
+            class="pill {{current === item ? 'pill-active' : ''}}">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="cat-card">
+    <view wx:for="{{categories}}" wx:key="label" class="cat-item">
+      <view class="cat-icon cat-icon-{{item.tone}}">
+        <image class="ic ic-36" src="{{item.icon}}"/>
+        <view wx:if="{{item.count > 0}}" class="cat-badge">{{item.count}}</view>
+      </view>
+      <view class="t-sub">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="msg-list">
+    <view wx:for="{{list}}" wx:key="id" class="msg-item" bindtap="onTapItem" data-id="{{item.id}}" data-aid="{{item.relatedId}}">
+      <view class="msg-avatar cat-icon-{{item.tone}} {{item.unread ? 'msg-unread' : ''}}">
+        <image class="ic ic-32" src="{{item.icon}}"/>
+      </view>
+      <view class="flex1" style="margin-left: 20rpx;">
+        <view class="row between">
+          <view class="msg-title {{item.unread ? 'msg-bold' : ''}}">{{item.title}}</view>
+          <text class="t-sub">{{item.time}}</text>
+        </view>
+        <view class="t-sub" style="margin-top: 4rpx;">{{item.sub}}</view>
+      </view>
+      <view wx:if="{{item.unread}}" class="unread-dot"></view>
+    </view>
+    <view wx:if="{{list.length === 0}}" style="padding: 120rpx 40rpx; text-align: center; color: var(--ink-3);">暂无消息</view>
+  </view>
+  <view class="tabbar-safe"></view>
+</view>

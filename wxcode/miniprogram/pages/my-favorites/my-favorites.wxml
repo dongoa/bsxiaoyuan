@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="banner">
+    <view class="t-h2" style="color: #fff;">我的收藏</view>
+    <view class="t-sub" style="color: rgba(255,255,255,0.8); margin-top: 6rpx;">{{list.length}} 个活动</view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{list}}" wx:key="id" class="card" bindtap="onView" data-id="{{item.id}}">
+      <view class="row between" style="margin-bottom: 8rpx;">
+        <view class="chip chip-{{item.tone}}">{{item.status}}</view>
+        <view class="link link-danger" catchtap="onUnfav" data-id="{{item.id}}">取消收藏</view>
+      </view>
+      <view class="t-h2">{{item.title}}</view>
+      <view class="t-sub" style="margin-top: 6rpx;">{{item.location}} · {{item.date}} {{item.time}}</view>
+      <view class="row between" style="margin-top: 12rpx; align-items: baseline;">
+        <text class="t-sub">{{item.org}}</text>
+        <view>
+          <text class="num h-big">+{{item.hours}}</text>
+          <text class="t-sub"> 学时</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{list.length === 0}}" class="empty">
+      <text>还没有收藏的活动</text>
+      <view class="t-sub" style="margin-top: 8rpx;">去活动页找找感兴趣的吧</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+.page { min-height: 100vh; background: var(--bg); }
+.act-head { background: #fff; padding: 32rpx 40rpx 20rpx; border-bottom: 1rpx solid var(--line); }
+.summary-row { display: flex; justify-content: space-between; margin-top: 24rpx; padding: 24rpx 0 4rpx; border-top: 1rpx dashed var(--line); }
+.sum-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4rpx; }
+.sum-v { font-size: 32rpx; font-weight: 700; }
+.sum-k { font-size: 20rpx; color: var(--ink-3); }
+
+.list { padding: 16rpx 32rpx; }
+.row-item { display: flex; align-items: center; background: #fff; border-radius: 20rpx; padding: 24rpx; margin-bottom: 12rpx; border: 1rpx solid var(--line); }
+.avatar-s { width: 72rpx; height: 72rpx; border-radius: 50%; background: var(--brand-soft); color: var(--brand-ink); display: flex; align-items: center; justify-content: center; font-size: 28rpx; font-weight: 600; }
+
+.footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1rpx solid var(--line); padding: 24rpx 32rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); display: flex; gap: 20rpx; }
+
+/* 二维码弹层 */
+.qr-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 0 40rpx; }
+.qr-card { width: 100%; max-width: 600rpx; background: #fff; border-radius: 28rpx; padding: 32rpx; }
+.qr-title { font-size: 32rpx; font-weight: 700; text-align: center; }
+.qr-sub { font-size: 24rpx; color: var(--ink-3); text-align: center; margin-top: 6rpx; }
+.qr-img { width: 100%; max-width: 480rpx; margin: 24rpx auto; display: block; background: var(--bg); border-radius: 16rpx; }
+.qr-code { font-family: Menlo, monospace; text-align: center; font-size: 24rpx; color: var(--brand-ink); background: var(--brand-soft); padding: 14rpx 20rpx; border-radius: 12rpx; word-break: break-all; }
+.qr-tip { font-size: 22rpx; color: var(--ink-3); text-align: center; margin-top: 16rpx; line-height: 1.7; }
+.qr-actions { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.btn { padding: 22rpx 28rpx; border-radius: 14rpx; font-size: 28rpx; }
+.btn::after { border: none; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-ghost { background: var(--bg); color: var(--ink-2); border: 1rpx solid var(--line); }
+.btn-full { flex: 1; }

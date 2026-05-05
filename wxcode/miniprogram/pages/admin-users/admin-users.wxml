@@ -1,0 +1,59 @@
+<view class="page">
+  <!-- 全局统计 -->
+  <view class="stat-grid">
+    <view class="stat-card">
+      <view class="stat-num num">{{overview.students || 0}}</view>
+      <view class="stat-k">学生</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num num">{{overview.teachers || 0}}</view>
+      <view class="stat-k">教师</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num num">{{overview.activities || 0}}</view>
+      <view class="stat-k">活动</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num num">{{overview.checkins || 0}}</view>
+      <view class="stat-k">签到</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num num">{{overview.submissions || 0}}</view>
+      <view class="stat-k">成果</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num num">{{overview.pending || 0}}</view>
+      <view class="stat-k">待评阅</view>
+    </view>
+  </view>
+
+  <!-- 工具条 -->
+  <view class="toolbar">
+    <picker bindchange="onPickRole" value="0" range="{{roles}}">
+      <view class="pick">角色：{{role}} ▾</view>
+    </picker>
+    <input class="search" placeholder="搜索学号/姓名/班级" bindinput="onKeyword" bindconfirm="onSearch"/>
+    <view class="btn btn-primary" bindtap="onCreate">+ 新建</view>
+    <view class="btn btn-ghost" bindtap="onBatchImport">批量导入</view>
+  </view>
+
+  <!-- 用户表 -->
+  <view class="list">
+    <view wx:for="{{users}}" wx:key="id" class="row-card">
+      <view class="flex1">
+        <view class="row-head">
+          <text class="name">{{item.name}}</text>
+          <view class="role-tag role-{{item.role}}">{{item.role}}</view>
+        </view>
+        <view class="row-sub">
+          <text wx:if="{{item.studentNo}}">{{item.studentNo}} · </text>
+          <text wx:if="{{item.className}}">{{item.className}} · </text>
+          <text>{{item.college || '—'}}</text>
+        </view>
+        <view class="row-sub num" wx:if="{{item.role === 'student'}}">学时 {{item.totalHours}} / {{item.requiredHours}}</view>
+      </view>
+      <view class="del-btn" bindtap="onDelete" data-id="{{item.id}}" data-name="{{item.name}}">删除</view>
+    </view>
+    <view wx:if="{{users.length === 0}}" class="empty">没有匹配的用户</view>
+  </view>
+</view>

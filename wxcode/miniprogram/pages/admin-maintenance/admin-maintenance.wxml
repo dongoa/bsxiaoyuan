@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="banner">
+    <view class="t-h2" style="color: #fff;">系统维护</view>
+    <view class="t-sub" style="color: rgba(255,255,255,0.8); margin-top: 6rpx;">系统状态、数据管理与演示重置</view>
+  </view>
+
+  <!-- 系统信息 -->
+  <view class="section-title">系统信息</view>
+  <view class="card" style="padding: 0;">
+    <view class="info-row"><text class="k">系统名称</text><text class="v">{{info.name}}</text></view>
+    <view class="info-row"><text class="k">版本</text><text class="v num">{{info.version}}</text></view>
+    <view class="info-row"><text class="k">后端框架</text><text class="v">{{info.backend}}</text></view>
+    <view class="info-row"><text class="k">数据库</text><text class="v">{{info.database}}</text></view>
+    <view class="info-row"><text class="k">启动时间</text><text class="v num">{{info.bootTime}}</text></view>
+    <view class="info-row"><text class="k">已运行</text><text class="v num">{{info.uptime}}</text></view>
+  </view>
+
+  <!-- 数据表统计 -->
+  <view class="section-title">数据表</view>
+  <view class="table-grid">
+    <view class="table-cell">
+      <view class="tc-v num">{{info.tables.user || 0}}</view>
+      <view class="tc-k">用户</view>
+    </view>
+    <view class="table-cell">
+      <view class="tc-v num">{{info.tables.activity || 0}}</view>
+      <view class="tc-k">活动</view>
+    </view>
+    <view class="table-cell">
+      <view class="tc-v num">{{info.tables.checkin || 0}}</view>
+      <view class="tc-k">签到记录</view>
+    </view>
+    <view class="table-cell">
+      <view class="tc-v num">{{info.tables.submission || 0}}</view>
+      <view class="tc-k">成果提交</view>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="section-title">维护操作</view>
+  <view class="card">
+    <button class="btn btn-ghost btn-full" bindtap="onRefresh">
+      <image class="ic ic-28" src="/assets/icons/arrow-brand.svg" style="margin-right: 10rpx;"/>刷新系统信息
+    </button>
+    <view style="height: 16rpx;"></view>
+    <button class="btn btn-ghost btn-full" bindtap="onClearLocalCache">
+      <image class="ic ic-28" src="/assets/icons/filter-brand.svg" style="margin-right: 10rpx;"/>清理小程序本地缓存
+    </button>
+    <view style="height: 16rpx;"></view>
+    <button class="btn btn-danger btn-full" bindtap="onResetDemo">
+      <image class="ic ic-28" src="/assets/icons/check-white.svg" style="margin-right: 10rpx;"/>重置演示数据
+    </button>
+    <view class="t-sub" style="margin-top: 16rpx; text-align: center;">
+      重置会清空签到、成果、消息、报名，恢复到种子数据
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="banner">
+    <view class="t-h2" style="color: #fff;">学生学时统计</view>
+    <view class="t-sub" style="color: rgba(255,255,255,0.8); margin-top: 6rpx;">{{list.length}} 名学生</view>
+  </view>
+
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索姓名/学号/班级" bindinput="onKeyword" bindconfirm="onSearch"/>
+    <view class="link" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{list}}" wx:key="id" class="stu-card">
+      <view class="row">
+        <view class="avatar">{{item.name[0]}}</view>
+        <view class="flex1" style="margin-left: 20rpx;">
+          <view class="row between">
+            <view class="t-h2">{{item.name}}</view>
+            <view class="row gap-8">
+              <text class="num h-big">{{item.totalHours}}</text>
+              <text class="t-sub">/{{item.requiredHours}}h</text>
+            </view>
+          </view>
+          <view class="t-sub" style="margin-top: 4rpx;">{{item.studentNo}} · {{item.className}}</view>
+        </view>
+      </view>
+      <view class="kpi-row">
+        <view class="kpi-cell">
+          <view class="kpi-v num">{{item.activities}}</view>
+          <view class="kpi-l">已参与活动</view>
+        </view>
+        <view class="kpi-cell">
+          <view class="kpi-v num" style="color: var(--brand);">{{item.reviewed}}</view>
+          <view class="kpi-l">已认定</view>
+        </view>
+        <view class="kpi-cell">
+          <view class="kpi-v num" style="color: var(--accent);">{{item.pending}}</view>
+          <view class="kpi-l">待评阅</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{list.length === 0}}" class="empty">没有匹配的学生</view>
+  </view>
+</view>

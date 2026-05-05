@@ -1,0 +1,62 @@
+.page { min-height: 100vh; position: relative; background: #e8efe8; }
+
+/* 真实地图区 */
+.map-wrap { position: absolute; top: 0; left: 0; right: 0; height: 60vh; overflow: hidden; }
+.map { width: 100%; height: 100%; }
+
+.empty {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--ink-3); background: #e8efe8;
+}
+
+/* 距离提示浮层 */
+.distance-tip {
+  position: absolute; left: 50%; top: 120rpx;
+  transform: translateX(-50%);
+  padding: 14rpx 28rpx; border-radius: 999rpx;
+  font-size: 24rpx; white-space: nowrap;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.12);
+}
+.tip-ok { background: var(--brand); color: #fff; }
+.tip-warn { background: var(--ink); color: #fff; }
+
+/* 重新定位按钮 */
+.refresh-btn {
+  position: absolute; right: 32rpx; bottom: 32rpx;
+  width: 88rpx; height: 88rpx; border-radius: 50%;
+  background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.15);
+}
+.refresh-btn:active { opacity: 0.7; }
+.refresh-btn cover-image { width: 48rpx; height: 48rpx; }
+
+/* 底部 sheet */
+.sheet {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 32rpx 40rpx calc(80rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -16rpx 64rpx rgba(0,0,0,0.08);
+  z-index: 10;
+}
+.handle {
+  width: 72rpx; height: 8rpx; background: var(--line); border-radius: 4rpx;
+  margin: 0 auto 28rpx;
+}
+
+.mode-toggle {
+  background: var(--bg); border-radius: 20rpx; padding: 8rpx;
+  display: flex; margin-top: 28rpx; margin-bottom: 28rpx;
+}
+.mode-item {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: 8rpx; padding: 16rpx 0; font-size: 24rpx; color: var(--ink-3);
+  border-radius: 16rpx;
+}
+.mode-active {
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.06);
+}
+
+.sheet-note { text-align: center; font-size: 20rpx; color: var(--ink-3); margin-top: 20rpx; }

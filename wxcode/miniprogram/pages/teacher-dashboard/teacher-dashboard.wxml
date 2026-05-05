@@ -1,0 +1,77 @@
+<view class="page">
+  <view style="height: {{statusBarHeight}}px; background: var(--brand);"></view>
+  <view class="t-hero">
+    <!-- 胶囊避让 -->
+    <view style="height: {{capsuleSpacer}}rpx;"></view>
+    <view class="row" style="padding: 16rpx 40rpx 0; gap: 24rpx;">
+      <view class="avatar-big">{{teacher.name[0]}}</view>
+      <view class="flex1">
+        <view class="t-label" style="color: rgba(255,255,255,0.75);">{{teacher.title}} · 工作台</view>
+        <view class="u-name">{{teacher.name}}</view>
+        <view class="t-sub" style="color: rgba(255,255,255,0.7); margin-top: 4rpx;">工号 {{teacher.no}}</view>
+      </view>
+    </view>
+    <view class="row" style="padding: 32rpx 40rpx 48rpx; gap: 20rpx;">
+      <view class="t-kpi" bindtap="goActivities"><view class="t-kpi-v num">{{stats.activities}}</view><view class="t-kpi-l">活动数 ›</view></view>
+      <view class="t-kpi" bindtap="goAttendance"><view class="t-kpi-v num">{{stats.totalCheckins}}</view><view class="t-kpi-l">累计签到 ›</view></view>
+      <view class="t-kpi" bindtap="goReview"><view class="t-kpi-v num">{{stats.pendingReviews}}</view><view class="t-kpi-l">待评阅 ›</view></view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="actions-grid">
+      <view class="act-card" bindtap="goActivities"><view class="act-ic act-ic-brand"><image class="ic ic-40" src="/assets/icons/activity-brand.svg"/></view><view>我的活动</view></view>
+      <view class="act-card" bindtap="goPublish"><view class="act-ic act-ic-brand"><image class="ic ic-40" src="/assets/icons/plus-brand.svg"/></view><view>发布新活动</view></view>
+      <view class="act-card" bindtap="goReview"><view class="act-ic act-ic-accent"><image class="ic ic-40" src="/assets/icons/doc-accent.svg"/></view><view>成果评阅</view></view>
+      <view class="act-card" bindtap="goAttendance"><view class="act-ic act-ic-brand"><image class="ic ic-40" src="/assets/icons/users-brand.svg"/></view><view>考勤名单</view></view>
+      <view class="act-card" bindtap="goStudents"><view class="act-ic act-ic-accent"><image class="ic ic-40" src="/assets/icons/user-accent.svg"/></view><view>学生统计</view></view>
+      <view class="act-card" bindtap="goData"><view class="act-ic act-ic-accent"><image class="ic ic-40" src="/assets/icons/chart-accent.svg"/></view><view>数据看板</view></view>
+    </view>
+
+    <view class="row between" style="margin-top: 12rpx; margin-bottom: 16rpx;">
+      <text class="t-h2">本周签到趋势</text>
+      <text class="t-sub link" bindtap="goData">详情 →</text>
+    </view>
+    <view class="card">
+      <view class="chart-row">
+        <view wx:for="{{weekly}}" wx:key="d" class="bar-col">
+          <view class="bar-val num">{{item.v}}</view>
+          <view class="bar-fill" style="height: {{item.v * 100 / maxV}}%;"></view>
+          <view class="t-sub">{{item.d}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="row between" style="margin-top: 32rpx; margin-bottom: 16rpx;">
+      <text class="t-h2">待评阅成果</text>
+      <text class="t-sub link" bindtap="goReview">全部 →</text>
+    </view>
+    <view wx:for="{{pending}}" wx:key="id" class="rev-item" bindtap="goReview">
+      <view class="placeholder" style="width: 96rpx; height: 96rpx;">SUBMIT</view>
+      <view class="flex1" style="margin-left: 20rpx;">
+        <view style="font-size: 26rpx; font-weight: 500;">{{item.name}} · {{item.no}}</view>
+        <view class="t-sub" style="margin-top: 4rpx;">{{item.activity}}</view>
+        <view class="row gap-8" style="margin-top: 8rpx;">
+          <view class="chip chip-accent">待评阅</view>
+          <text class="t-sub">{{item.date}} 提交</text>
+        </view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view wx:if="{{pending.length === 0}}" class="card" style="text-align: center; color: var(--ink-3); padding: 60rpx 0;">暂无待评阅成果</view>
+
+    <!-- 切换角色入口（演示用） -->
+    <view class="card role-card" bindtap="goStudent" style="margin-top: 20rpx;">
+      <view class="row between">
+        <view class="row gap-12">
+          <view class="role-ic"><image class="ic ic-36" src="/assets/icons/filter-brand.svg"/></view>
+          <view>
+            <view style="font-size: 26rpx; font-weight: 600;">切换身份（答辩演示）</view>
+            <view class="t-sub" style="margin-top: 4rpx;">当前：{{teacher.title}}</view>
+          </view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+  </view>
+</view>

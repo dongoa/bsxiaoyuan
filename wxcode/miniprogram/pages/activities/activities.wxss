@@ -1,0 +1,24 @@
+.page { min-height: 100vh; background: var(--bg); }
+.top-bar { background: #fff; padding: 20rpx 32rpx 0; border-bottom: 1rpx solid var(--line); }
+.search-box { background: var(--bg); border-radius: 20rpx; padding: 20rpx 28rpx; color: var(--ink-3); font-size: 26rpx; }
+.search-ph { margin-left: 12rpx; }
+.filter-scroll { white-space: nowrap; padding: 24rpx 0 0; }
+.filter-item { display: inline-block; font-size: 26rpx; color: var(--ink-3); padding: 12rpx 0; margin-right: 36rpx; border-bottom: 4rpx solid transparent; }
+.filter-active { color: var(--ink); font-weight: 600; border-bottom-color: var(--brand); }
+
+.featured {
+  margin: 24rpx 32rpx; padding: 36rpx;
+  border-radius: 32rpx; color: #fff;
+  background: linear-gradient(145deg, #3a6f4e, #2d7a4f);
+  position: relative; overflow: hidden;
+}
+.f-title { font-size: 38rpx; font-weight: 700; margin-top: 16rpx; line-height: 1.3; }
+.f-meta { font-size: 22rpx; opacity: 0.8; margin-top: 12rpx; }
+.f-sub { font-size: 22rpx; opacity: 0.85; }
+.f-cta { background: rgba(255,255,255,0.2); padding: 12rpx 28rpx; border-radius: 20rpx; font-size: 24rpx; font-weight: 600; }
+
+.month-head { font-size: 22rpx; color: var(--ink-3); font-weight: 600; letter-spacing: 2rpx; margin: 12rpx 40rpx 20rpx; }
+.activity-item { margin: 0 32rpx 20rpx; background: #fff; border-radius: 28rpx; padding: 24rpx; display: flex; align-items: center; border: 1rpx solid var(--line); }
+.act-title { font-size: 28rpx; font-weight: 600; margin-top: 4rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act-hour { font-size: 34rpx; font-weight: 700; color: var(--brand); }
+.act-hour-unit { font-size: 20rpx; color: var(--ink-3); font-weight: 400; margin-left: 2rpx; }

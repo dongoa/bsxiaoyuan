@@ -1,0 +1,24 @@
+.page { min-height: 100vh; background: var(--bg); }
+.range-pill { padding: 12rpx 28rpx; border-radius: 999rpx; background: #fff; color: var(--ink-2); font-size: 24rpx; border: 1rpx solid var(--line); }
+.range-on { background: var(--ink); color: #fff; border: none; font-weight: 600; }
+
+.kpi-grid { padding: 12rpx 32rpx 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; }
+.kpi-card { margin: 0; padding: 24rpx; }
+.card { background: #fff; border-radius: 24rpx; padding: 28rpx; border: 1rpx solid var(--line); margin: 0 32rpx 20rpx; }
+.kpi-v { font-size: 44rpx; font-weight: 700; margin-top: 8rpx; letter-spacing: -1rpx; }
+.kpi-delta { font-size: 20rpx; margin-top: 4rpx; font-weight: 500; }
+.kpi-up { color: var(--brand); }
+.kpi-down { color: var(--danger); }
+
+.section-label { font-size: 22rpx; font-weight: 600; color: var(--ink-3); margin: 24rpx 40rpx 12rpx; letter-spacing: 1rpx; }
+
+.donut { width: 240rpx; height: 240rpx; border-radius: 50%; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.donut-inner { position: absolute; inset: 40rpx; background: #fff; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.legend-row { display: flex; align-items: center; gap: 16rpx; padding: 10rpx 0; font-size: 24rpx; }
+.legend-dot { width: 16rpx; height: 16rpx; border-radius: 4rpx; }
+
+.rank-row { display: flex; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid var(--line); }
+.rank-row:last-child { border-bottom: none; }
+.rank-num { width: 48rpx; height: 48rpx; border-radius: 12rpx; background: var(--brand-soft); color: var(--brand-ink); display: flex; align-items: center; justify-content: center; font-size: 24rpx; font-weight: 700; }
+.rank-bar { height: 10rpx; background: var(--line); border-radius: 5rpx; overflow: hidden; }
+.rank-bar-fill { height: 100%; background: linear-gradient(90deg, var(--brand-2), var(--brand)); border-radius: 5rpx; }

@@ -1,0 +1,21 @@
+.page { min-height: 100vh; background: var(--bg); padding-bottom: 80rpx; }
+.banner { background: linear-gradient(155deg, #1e5233, #2d7a4f); padding: 32rpx 40rpx 48rpx; }
+
+.section-title { font-size: 22rpx; color: var(--ink-3); letter-spacing: 1rpx; padding: 24rpx 32rpx 12rpx; text-transform: uppercase; }
+
+.card { background: #fff; margin: 0 24rpx; padding: 28rpx; border-radius: 24rpx; border: 1rpx solid var(--line); }
+
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 28rpx; border-top: 1rpx solid var(--line); }
+.info-row:first-child { border-top: none; }
+.k { font-size: 24rpx; color: var(--ink-3); }
+.v { font-size: 24rpx; color: var(--ink); font-weight: 500; text-align: right; max-width: 60%; }
+
+.table-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12rpx; padding: 0 24rpx; }
+.table-cell {
+  background: #fff; border-radius: 20rpx; padding: 24rpx 12rpx; text-align: center;
+  border: 1rpx solid var(--line);
+}
+.tc-v { font-size: 40rpx; font-weight: 700; color: var(--brand); }
+.tc-k { font-size: 20rpx; color: var(--ink-3); margin-top: 4rpx; }
+
+.btn-danger { background: #d9524a; color: #fff; }

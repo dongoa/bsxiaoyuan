@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/landing/landing",
+    "pages/home/home",
+    "pages/activities/activities",
+    "pages/activity-detail/activity-detail",
+    "pages/checkin/checkin",
+    "pages/checkin-success/checkin-success",
+    "pages/upload/upload",
+    "pages/messages/messages",
+    "pages/my/my",
+    "pages/teacher-dashboard/teacher-dashboard",
+    "pages/teacher-publish/teacher-publish",
+    "pages/teacher-review/teacher-review",
+    "pages/teacher-data/teacher-data",
+    "pages/teacher-attendance/teacher-attendance",
+    "pages/admin-dashboard/admin-dashboard",
+    "pages/admin-users/admin-users",
+    "pages/admin-permissions/admin-permissions",
+    "pages/admin-maintenance/admin-maintenance",
+    "pages/my-records/my-records",
+    "pages/my-favorites/my-favorites",
+    "pages/teacher-activities/teacher-activities",
+    "pages/teacher-students/teacher-students"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2d7a4f",
+    "navigationBarTitleText": "劳动教育实践",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f7faf7"
+  },
+  "tabBar": {
+    "color": "#8a9a91",
+    "selectedColor": "#2d7a4f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页", "iconPath": "assets/icons/home.png", "selectedIconPath": "assets/icons/home-active.png" },
+      { "pagePath": "pages/activities/activities", "text": "活动", "iconPath": "assets/icons/activity.png", "selectedIconPath": "assets/icons/activity-active.png" },
+      { "pagePath": "pages/checkin/checkin", "text": "打卡", "iconPath": "assets/icons/scan.png", "selectedIconPath": "assets/icons/scan-active.png" },
+      { "pagePath": "pages/messages/messages", "text": "消息", "iconPath": "assets/icons/message.png", "selectedIconPath": "assets/icons/message-active.png" },
+      { "pagePath": "pages/my/my", "text": "我的", "iconPath": "assets/icons/user.png", "selectedIconPath": "assets/icons/user-active.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {}
+}

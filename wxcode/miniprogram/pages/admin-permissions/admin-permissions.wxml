@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="banner">
+    <view class="t-h2" style="color: #fff;">RBAC 权限矩阵</view>
+    <view class="t-sub" style="color: rgba(255,255,255,0.8); margin-top: 6rpx;">基于角色的访问控制 · 三角色 {{features.length}} 项功能</view>
+  </view>
+
+  <view class="matrix-card">
+    <view class="matrix-head">
+      <view class="col-label">功能项</view>
+      <view wx:for="{{roles}}" wx:key="key" class="col-role">{{item.label}}</view>
+    </view>
+
+    <view wx:for="{{features}}" wx:key="key" class="matrix-row">
+      <view class="col-label">
+        <view class="feat-key num">{{item.key}}</view>
+        <view class="feat-label">{{item.label}}</view>
+      </view>
+      <view class="col-role">
+        <view class="cell {{item.student ? 'cell-on' : 'cell-off'}}" bindtap="onToggle" data-i="{{index}}" data-r="student">
+          <image wx:if="{{item.student}}" class="ic ic-28" src="/assets/icons/check-brand.svg"/>
+          <text wx:else class="dash">—</text>
+        </view>
+      </view>
+      <view class="col-role">
+        <view class="cell {{item.teacher ? 'cell-on' : 'cell-off'}}" bindtap="onToggle" data-i="{{index}}" data-r="teacher">
+          <image wx:if="{{item.teacher}}" class="ic ic-28" src="/assets/icons/check-brand.svg"/>
+          <text wx:else class="dash">—</text>
+        </view>
+      </view>
+      <view class="col-role">
+        <view class="cell {{item.admin ? 'cell-on' : 'cell-off'}}" bindtap="onToggle" data-i="{{index}}" data-r="admin">
+          <image wx:if="{{item.admin}}" class="ic ic-28" src="/assets/icons/check-brand.svg"/>
+          <text wx:else class="dash">—</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <button class="btn btn-ghost" bindtap="onReset">重置默认</button>
+    <button class="btn btn-primary btn-full" bindtap="onSave">保存修改</button>
+  </view>
+
+  <view class="note-card">
+    <view class="t-h2">说明</view>
+    <view class="t-body" style="margin-top: 12rpx;">
+      本系统采用基于角色的访问控制（RBAC）模型。所有接口调用前会在 JWT 令牌中解析当前用户角色，由
+      <text class="mono">AuthInterceptor</text> + <text class="mono">UserContext</text> 在后端强制校验。
+      权限分配遵循最小权限原则：学生仅能操作自己的数据；教师可管理自己发布的活动与评阅；管理员拥有全局权限。
+    </view>
+  </view>
+</view>

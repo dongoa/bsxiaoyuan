@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="section-label">基本信息</view>
+  <view class="card" style="padding: 0;">
+    <view class="field">
+      <text class="f-k">活动名称 *</text>
+      <input class="f-input" value="{{title}}" placeholder="请输入活动名称" data-f="title" bindinput="onInput" />
+    </view>
+    <view class="field" bindtap="onPickCategory"><text class="f-k">活动类别</text><view class="row"><text class="f-v">{{category}}</text><text class="chevron">›</text></view></view>
+    <view class="field" bindtap="onEditNumber" data-f="hours"><text class="f-k">认定学时</text><view class="row"><text class="f-v num">{{hours}} 学时</text><text class="chevron">›</text></view></view>
+    <view class="field" bindtap="onEditNumber" data-f="capacity"><text class="f-k">招募人数</text><view class="row"><text class="f-v num">{{capacity}} 人</text><text class="chevron">›</text></view></view>
+  </view>
+
+  <view class="section-label">时间地点</view>
+  <view class="card" style="padding: 0;">
+    <picker mode="date" value="{{date}}" bindchange="onPickDate">
+      <view class="field"><text class="f-k">活动日期</text><view class="row"><text class="f-v num">{{date}}</text><text class="chevron">›</text></view></view>
+    </picker>
+    <view class="field row between">
+      <text class="f-k">活动时段</text>
+      <view class="row gap-8">
+        <picker mode="time" value="{{timeStart}}" bindchange="onPickTimeStart"><text class="f-v num">{{timeStart || '选择'}}</text></picker>
+        <text class="t-sub"> — </text>
+        <picker mode="time" value="{{timeEnd}}" bindchange="onPickTimeEnd"><text class="f-v num">{{timeEnd || '选择'}}</text></picker>
+      </view>
+    </view>
+    <view class="field" bindtap="onPickLocation"><text class="f-k">活动地点</text><view class="row"><text class="f-v">{{location || '点击选择'}}</text><text class="chevron">›</text></view></view>
+    <view class="field" bindtap="onEditNumber" data-f="radius"><text class="f-k">签到半径</text><view class="row"><text class="f-v num">{{radius}} m</text><text class="chevron">›</text></view></view>
+  </view>
+
+  <view class="section-label">活动介绍</view>
+  <view class="card">
+    <textarea class="desc-area" value="{{desc}}" data-f="desc" bindinput="onInput" auto-height />
+    <view class="row gap-8" style="margin-top: 16rpx; flex-wrap: wrap;">
+      <view class="chip chip-neutral">+ 添加封面</view>
+      <view class="chip chip-neutral">+ 上传附件</view>
+    </view>
+  </view>
+
+  <view class="section-label">签到与评阅</view>
+  <view class="card" style="padding: 0;">
+    <view class="field"><text class="f-k">签到方式</text><text class="f-v">定位 + 扫码</text></view>
+    <view class="field"><text class="f-k">须提交成果</text><text class="f-v">是（照片 + 心得）</text></view>
+    <view class="field"><text class="f-k">评阅老师</text><text class="f-v">路成钢</text></view>
+  </view>
+
+  <view style="height: 200rpx;"></view>
+
+  <view class="footer">
+    <button class="btn btn-ghost" bindtap="onSave">存为草稿</button>
+    <button class="btn btn-primary btn-full" bindtap="onPublish">{{editingId ? '保存修改' : '立即发布'}}</button>
+  </view>
+</view>

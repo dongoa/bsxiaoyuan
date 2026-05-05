@@ -1,0 +1,17 @@
+.page { min-height: 100vh; background: var(--bg); padding-bottom: 80rpx; }
+.banner { background: linear-gradient(155deg, #3a6f4e, #2d7a4f); padding: 32rpx 40rpx 48rpx; }
+
+.actions { padding: 24rpx 24rpx 0; }
+.btn { padding: 18rpx 32rpx; border-radius: 12rpx; display: inline-flex; align-items: center; justify-content: center; font-size: 26rpx; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary::after { border: none; }
+
+.list { padding: 24rpx; display: flex; flex-direction: column; gap: 16rpx; }
+.act-card { background: #fff; border-radius: 24rpx; padding: 24rpx; border: 1rpx solid var(--line); }
+.h-big { font-size: 30rpx; font-weight: 700; color: var(--brand); }
+.link-btn { font-size: 24rpx; color: var(--brand); padding: 6rpx 12rpx; }
+.link-btn:active { opacity: 0.5; }
+.link-warn { color: var(--accent); }
+.link-danger { color: var(--danger); }
+
+.empty { text-align: center; padding: 100rpx 0; color: var(--ink-3); font-size: 24rpx; }

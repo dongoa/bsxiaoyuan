@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="banner">
+    <view class="t-h2" style="color: #fff;">我发布的活动</view>
+    <view class="t-sub" style="color: rgba(255,255,255,0.8); margin-top: 6rpx;">共 {{list.length}} 个</view>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-primary" bindtap="onCreate">
+      <image class="ic ic-28" src="/assets/icons/plus-white.svg" style="margin-right: 8rpx;"/>
+      <text>发布新活动</text>
+    </button>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{list}}" wx:key="id" class="act-card">
+      <view class="row between" style="margin-bottom: 8rpx;">
+        <view class="chip chip-{{item.tone}}">{{item.status}}</view>
+        <text class="t-sub num">{{item.date}}</text>
+      </view>
+      <view class="t-h2" bindtap="onView" data-id="{{item.id}}">{{item.title}}</view>
+      <view class="t-sub" style="margin-top: 4rpx;">{{item.location}} · {{item.time}}</view>
+      <view class="row between" style="margin-top: 16rpx;">
+        <view class="row gap-12" style="align-items: baseline;">
+          <text class="num h-big">{{item.signed}}/{{item.capacity}}</text>
+          <text class="t-sub">人</text>
+          <text class="t-sub" style="margin-left: 12rpx;">{{item.hours}} 学时</text>
+        </view>
+        <view class="row gap-8">
+          <view class="link-btn" bindtap="onView" data-id="{{item.id}}">查看</view>
+          <view class="link-btn" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+          <view wx:if="{{item.status !== '已完成'}}" class="link-btn link-warn" bindtap="onClose" data-id="{{item.id}}">结束</view>
+          <view class="link-btn link-danger" bindtap="onDelete" data-id="{{item.id}}" data-title="{{item.title}}">删除</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{list.length === 0}}" class="empty">还没有发布过活动</view>
+  </view>
+</view>

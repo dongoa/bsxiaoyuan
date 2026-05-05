@@ -1,0 +1,14 @@
+.page { min-height: 100vh; background: var(--bg); padding-bottom: 80rpx; }
+.banner { background: linear-gradient(155deg, #3a6f4e, #2d7a4f); padding: 32rpx 40rpx 48rpx; }
+
+.filter { display: flex; gap: 12rpx; padding: 24rpx 32rpx 12rpx; }
+.pill { padding: 12rpx 24rpx; border-radius: 999rpx; background: #fff; color: var(--ink-2); font-size: 24rpx; border: 1rpx solid var(--line); }
+.pill-on { background: var(--ink); color: #fff; border: none; font-weight: 600; }
+
+.list { padding: 0 24rpx; display: flex; flex-direction: column; gap: 16rpx; }
+.rec-card { background: #fff; border-radius: 24rpx; padding: 24rpx; border: 1rpx solid var(--line); }
+.rec-card:active { opacity: 0.9; }
+.rec-title { font-size: 28rpx; font-weight: 600; color: var(--ink); }
+.h-big { font-size: 32rpx; font-weight: 700; color: var(--brand); }
+
+.empty { text-align: center; padding: 100rpx 0; color: var(--ink-3); font-size: 24rpx; }

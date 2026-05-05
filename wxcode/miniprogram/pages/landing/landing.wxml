@@ -1,0 +1,91 @@
+<view class="page">
+  <!-- 顶部品牌区 -->
+  <view class="hero" style="padding-top: {{statusBarHeight}}px;">
+    <view style="height: {{capsuleSpacer}}rpx;"></view>
+    <view class="brand">
+      <view class="logo">
+        <image class="ic ic-56" src="/assets/icons/leaf-white.svg"/>
+      </view>
+      <view class="app-name">劳动教育实践</view>
+      <view class="app-sub">综合管理系统 · Labor Education Platform</view>
+    </view>
+  </view>
+
+  <!-- Tab 切换 -->
+  <view class="mode-tabs">
+    <view class="mtab {{mode === 'password' ? 'mtab-on' : ''}}" bindtap="onMode" data-m="password">账号登录</view>
+    <view class="mtab {{mode === 'register' ? 'mtab-on' : ''}}" bindtap="onMode" data-m="register">注册</view>
+    <view class="mtab {{mode === 'demo' ? 'mtab-on' : ''}}" bindtap="onMode" data-m="demo">演示登录</view>
+  </view>
+
+  <!-- 账号密码登录 -->
+  <view wx:if="{{mode === 'password'}}" class="form-card">
+    <view class="field">
+      <text class="f-label">账号</text>
+      <input class="f-input" placeholder="账号 / 学号" value="{{username}}" bindinput="onInput" data-f="username"/>
+    </view>
+    <view class="field">
+      <text class="f-label">密码</text>
+      <input class="f-input" password placeholder="密码" value="{{password}}" bindinput="onInput" data-f="password"/>
+    </view>
+    <button class="btn btn-primary btn-full btn-lg" bindtap="onPasswordLogin" disabled="{{loading}}">
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+    <view class="hint">
+      演示账号：admin / lcg / wang / 学号 · 密码统一 <text class="num">123456</text>
+    </view>
+  </view>
+
+  <!-- 注册 -->
+  <view wx:if="{{mode === 'register'}}" class="form-card">
+    <view class="field">
+      <text class="f-label">学号 *</text>
+      <input class="f-input" placeholder="将作为登录账号" value="{{regUsername}}" bindinput="onInput" data-f="regUsername"/>
+    </view>
+    <view class="field">
+      <text class="f-label">姓名 *</text>
+      <input class="f-input" placeholder="真实姓名" value="{{regName}}" bindinput="onInput" data-f="regName"/>
+    </view>
+    <view class="field">
+      <text class="f-label">班级</text>
+      <input class="f-input" placeholder="如 HB软件222" value="{{regClass}}" bindinput="onInput" data-f="regClass"/>
+    </view>
+    <view class="field">
+      <text class="f-label">密码 *</text>
+      <input class="f-input" password placeholder="至少 6 位" value="{{regPassword}}" bindinput="onInput" data-f="regPassword"/>
+    </view>
+    <button class="btn btn-primary btn-full btn-lg" bindtap="onRegister" disabled="{{loading}}">
+      {{loading ? '注册中...' : '注册并登录'}}
+    </button>
+    <view class="hint">注册后默认为学生角色；教师/管理员账号请联系管理员开通</view>
+  </view>
+
+  <!-- 演示登录（一键三角色） -->
+  <view wx:if="{{mode === 'demo'}}" class="form-card" style="padding: 0; background: transparent; border: none; box-shadow: none;">
+    <view wx:for="{{roles}}" wx:key="key" class="role-card {{loading === item.key ? 'role-loading' : ''}}"
+          bindtap="onPick" data-key="{{item.key}}" data-openid="{{item.openid}}">
+      <view class="role-avatar role-avatar-{{item.tone}}">
+        <image class="ic ic-44" src="{{item.icon}}"/>
+      </view>
+      <view class="flex1" style="margin-left: 24rpx;">
+        <view class="row between">
+          <view class="role-title">{{item.title}}</view>
+          <view class="role-badge role-badge-{{item.tone}}">{{item.badge}}</view>
+        </view>
+        <view class="role-name">{{item.name}}</view>
+        <view class="role-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer">
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="t-sub" style="margin: 0 16rpx;">毕业设计 · 2026.04</text>
+      <view class="divider-line"></view>
+    </view>
+    <view class="meta">本科毕业设计 · 刁博威 · 指导老师 路成钢</view>
+    <view class="meta" style="margin-top: 6rpx;">智能感知与仪器学院 · 软件工程专业</view>
+  </view>
+</view>

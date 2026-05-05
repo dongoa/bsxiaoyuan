@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 固定头部：状态栏 + 绿色 Hero + 快捷入口卡片 -->
+  <view class="fixed-top" style="background: linear-gradient(155deg, #3a6f4e 0%, #2d7a4f 100%);">
+    <view style="height: {{statusBarHeight}}px;"></view>
+
+    <view class="hero hero-wrap">
+      <!-- 胶囊避让区 -->
+      <view style="height: {{capsuleSpacer}}rpx;"></view>
+      <view class="hero-top">
+        <view class="t-label" style="color: rgba(255,255,255,0.75);">{{today}}</view>
+        <view class="hello">你好，{{user.name}}</view>
+      </view>
+
+      <!-- 学时卡 -->
+      <view class="hours-card">
+        <view class="ring-wrap">
+          <view class="ring" style="background: conic-gradient(#fff 0% {{percent}}%, rgba(255,255,255,0.2) {{percent}}% 100%);">
+            <view class="ring-inner num">{{percent}}%</view>
+          </view>
+        </view>
+        <view class="flex1" style="margin-left: 24rpx;">
+          <view class="hours-label">本学期劳动学时</view>
+          <view class="row" style="align-items: baseline; gap: 6rpx;">
+            <text class="hours-big num">{{user.totalHours}}</text>
+            <text class="hours-sub">/ {{user.requiredHours}} 学时</text>
+          </view>
+          <view class="hours-sub">还需完成 {{user.requiredHours - user.totalHours}} 学时</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷入口（叠在 hero 下沿） -->
+    <view class="quick-card">
+      <view class="quick-item" bindtap="onQuickAction" data-type="checkin">
+        <view class="quick-icon quick-icon-brand"><image class="ic ic-40" src="/assets/icons/qr-brand.svg"/></view>
+        <view class="quick-label">活动签到</view>
+      </view>
+      <view class="quick-item" bindtap="onQuickAction" data-type="upload">
+        <view class="quick-icon quick-icon-accent"><image class="ic ic-40" src="/assets/icons/camera-accent.svg"/></view>
+        <view class="quick-label">成果上传</view>
+      </view>
+      <view class="quick-item" bindtap="onQuickAction" data-type="record">
+        <view class="quick-icon quick-icon-brand"><image class="ic ic-40" src="/assets/icons/doc-brand.svg"/></view>
+        <view class="quick-label">学时记录</view>
+      </view>
+      <view class="quick-item" bindtap="onQuickAction" data-type="message">
+        <view class="quick-icon quick-icon-accent"><image class="ic ic-40" src="/assets/icons/bell-accent.svg"/></view>
+        <view class="quick-label">消息通知</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 滚动区：附近、推荐 -->
+  <scroll-view scroll-y class="scroll-body" enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{nearby}}" class="section-head">
+      <text class="t-h2">附近进行中</text>
+      <text class="t-sub link" bindtap="onViewMap">查看地图</text>
+    </view>
+    <view wx:if="{{nearby}}" class="card" style="padding: 0; overflow: hidden;" bindtap="onActivityTap" data-id="{{nearby.id}}">
+      <view class="placeholder cover-img">CAMPUS GREENERY</view>
+      <view style="padding: 24rpx;">
+        <view class="row gap-8" style="margin-bottom: 12rpx;">
+          <view class="chip chip-brand"><view class="chip-dot"></view>{{nearby.status}}</view>
+          <view class="chip chip-neutral"><image class="ic ic-20" src="/assets/icons/location-ink-2.svg"/> {{nearby.location}}</view>
+        </view>
+        <view class="t-h2" style="margin-bottom: 8rpx;">{{nearby.title}}</view>
+        <view class="t-sub" style="margin-bottom: 18rpx;">{{nearby.date}} · {{nearby.time}} · {{nearby.hours}} 学时</view>
+        <view class="row between">
+          <view class="t-sub">{{nearby.signed}} / {{nearby.capacity}} 人已报名</view>
+          <button class="btn btn-primary" style="padding: 14rpx 28rpx; font-size: 24rpx;" catchtap="onCheckinTap">立即签到</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <text class="t-h2">本周推荐活动</text>
+      <text class="t-sub link" bindtap="onMoreActivities">更多 →</text>
+    </view>
+    <view wx:for="{{recommended}}" wx:key="id" class="activity-item" bindtap="onActivityTap" data-id="{{item.id}}">
+      <view class="placeholder" style="width: 140rpx; height: 140rpx;">{{item.cover}}</view>
+      <view class="flex1" style="margin-left: 20rpx;">
+        <view class="row gap-8" style="margin-bottom: 6rpx;">
+          <view class="chip chip-{{item.tone}}">{{item.status}}</view>
+          <text class="t-sub">· {{item.category}}</text>
+        </view>
+        <view class="act-title">{{item.title}}</view>
+        <view class="t-sub row gap-8" style="margin-top: 4rpx;"><image class="ic ic-20" src="/assets/icons/clock-ink-3.svg"/><text>{{item.date}} · {{item.time}}</text></view>
+        <view class="t-sub row gap-8"><image class="ic ic-20" src="/assets/icons/location-ink-3.svg"/><text>{{item.location}}</text></view>
+      </view>
+      <view class="col" style="align-items: flex-end;">
+        <view class="num act-hour">+{{item.hours}}<text class="act-hour-unit">学时</text></view>
+        <view class="t-sub num">{{item.signed}}/{{item.capacity}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{recommended.length === 0 && !nearby}}" style="padding: 120rpx 40rpx; text-align: center; color: var(--ink-3);">
+      暂无推荐活动
+    </view>
+
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+</view>

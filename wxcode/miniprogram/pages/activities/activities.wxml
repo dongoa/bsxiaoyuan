@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="top-bar">
+    <view class="search-box"><image class="ic ic-28" src="/assets/icons/search-ink-3.svg"/><text class="search-ph">搜索活动、组织、地点</text></view>
+    <scroll-view scroll-x class="filter-scroll">
+      <view wx:for="{{filters}}" wx:key="*this" bindtap="onFilter" data-f="{{item}}"
+            class="filter-item {{currentFilter === item ? 'filter-active' : ''}}">{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="featured" bindtap="onDetail" data-id="{{featured.id}}">
+    <view class="chip chip-dark"><image class="ic ic-20" src="/assets/icons/star-white.svg"/>热门推荐</view>
+    <view class="f-title">{{featured.title}}</view>
+    <view class="f-meta">{{featured.date}} · {{featured.hours}} 学时 · {{featured.org}}</view>
+    <view class="row between" style="margin-top: 24rpx;">
+      <text class="f-sub">{{featured.signed}} / {{featured.capacity}} 已报名</text>
+      <view class="f-cta">立即报名 →</view>
+    </view>
+  </view>
+
+  <view class="month-head">四月 · 即将开始</view>
+  <view wx:for="{{list}}" wx:key="id" class="activity-item" bindtap="onDetail" data-id="{{item.id}}">
+    <view class="placeholder" style="width: 140rpx; height: 140rpx;">{{item.cover}}</view>
+    <view class="flex1" style="margin-left: 20rpx;">
+      <view class="row gap-8" style="margin-bottom: 6rpx;">
+        <view class="chip chip-{{item.tone}}">{{item.status}}</view>
+        <text class="t-sub">· {{item.category}}</text>
+      </view>
+      <view class="act-title">{{item.title}}</view>
+      <view class="t-sub row gap-8" style="margin-top: 4rpx;"><image class="ic ic-20" src="/assets/icons/clock-ink-3.svg"/><text>{{item.date}} · {{item.time}}</text></view>
+      <view class="t-sub row gap-8"><image class="ic ic-20" src="/assets/icons/location-ink-3.svg"/><text>{{item.location}}</text></view>
+    </view>
+    <view class="col" style="align-items: flex-end;">
+      <view class="num act-hour">+{{item.hours}}<text class="act-hour-unit">学时</text></view>
+      <view class="t-sub num">{{item.signed}}/{{item.capacity}}</view>
+    </view>
+  </view>
+  <view class="tabbar-safe"></view>
+</view>

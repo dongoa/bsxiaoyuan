@@ -1,0 +1,37 @@
+<view class="page">
+  <view style="height: {{statusBarHeight}}px;"></view>
+  <view class="close-btn" bindtap="onClose">✕</view>
+
+  <view class="success-head">
+    <view class="check-ring">
+      <view class="check-inner"><image class="ic ic-56" src="/assets/icons/check-brand.svg"/></view>
+    </view>
+    <view class="succ-title">签到成功</view>
+    <view class="succ-sub">已记录本次活动参与信息</view>
+  </view>
+
+  <view class="receipt">
+    <view class="receipt-title">校园绿化养护实践</view>
+    <view class="receipt-sub">后勤管理处 · 团委</view>
+    <view class="divider-dash receipt-div"></view>
+
+    <view class="r-row"><text class="r-k">签到时间</text><text class="r-v num">{{time}}</text></view>
+    <view class="r-row"><text class="r-k">签到位置</text><text class="r-v">丁香园 B-2 区 (18m)</text></view>
+    <view class="r-row"><text class="r-k">签到方式</text><text class="r-v">地理定位</text></view>
+    <view class="r-row"><text class="r-k">签到编号</text><text class="r-v num">{{code}}</text></view>
+
+    <view class="divider-dash receipt-div"></view>
+    <view class="r-hour-row">
+      <view>
+        <view class="t-sub">本次获得</view>
+        <view class="hour-big num">+3.0 <text class="hour-unit">学时</text></view>
+      </view>
+      <view class="qr-pic"></view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-full btn-lg" style="background: #1a2a1f; color: #fff;" bindtap="onUpload">去提交活动成果 →</button>
+    <view class="back-home" bindtap="onHome">返回首页</view>
+  </view>
+</view>

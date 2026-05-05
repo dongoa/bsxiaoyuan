@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="banner">
+    <view class="t-h2" style="color: #fff;">我的实践记录</view>
+    <view class="t-sub" style="color: rgba(255,255,255,0.8); margin-top: 6rpx;">
+      共 {{records.length}} 条 · 已认定 {{reviewedCount}} 条 · 累计 {{totalHours}} 学时
+    </view>
+  </view>
+
+  <view class="filter">
+    <view class="pill {{filter === 'all' ? 'pill-on' : ''}}" bindtap="onFilter" data-f="all">全部</view>
+    <view class="pill {{filter === 'reviewed' ? 'pill-on' : ''}}" bindtap="onFilter" data-f="reviewed">已认定</view>
+    <view class="pill {{filter === 'pending' ? 'pill-on' : ''}}" bindtap="onFilter" data-f="pending">待评阅</view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{filtered}}" wx:key="id" class="rec-card" bindtap="onTapRec" data-id="{{item.activityId}}">
+      <view class="row between" style="margin-bottom: 8rpx;">
+        <view class="chip chip-{{item.status === '已认定' ? 'brand' : 'accent'}}">{{item.status}}</view>
+        <text class="num t-sub">{{item.date}}</text>
+      </view>
+      <view class="rec-title">{{item.title}}</view>
+      <view class="row between" style="margin-top: 12rpx; align-items: baseline;">
+        <text class="t-sub">{{item.category}}</text>
+        <view>
+          <text class="num h-big">+{{item.hours}}</text>
+          <text class="t-sub"> 学时</text>
+          <text wx:if="{{item.score}}" class="t-sub" style="margin-left: 12rpx;">· {{item.score}} 分</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{filtered.length === 0}}" class="empty">
+      <text>{{filter === 'all' ? '还没有实践记录' : (filter === 'reviewed' ? '没有已认定记录' : '没有待评阅记录')}}</text>
+    </view>
+  </view>
+</view>

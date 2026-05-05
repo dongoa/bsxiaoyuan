@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="act-head">
+    <picker bindchange="onPickActivity" value="0" range="{{activities}}" range-key="title">
+      <view class="row between">
+        <view>
+          <view class="t-h2">{{currentActTitle}}</view>
+          <view class="t-sub" style="margin-top: 4rpx;">点击切换活动 ▾</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </picker>
+    <view class="summary-row">
+      <view class="sum-item"><text class="sum-v num">{{total}}</text><text class="sum-k">应到</text></view>
+      <view class="sum-item"><text class="sum-v num" style="color: var(--brand);">{{signed}}</text><text class="sum-k">已签到</text></view>
+      <view class="sum-item"><text class="sum-v num" style="color: var(--danger);">{{absent}}</text><text class="sum-k">未到</text></view>
+      <view class="sum-item"><text class="sum-v num" style="color: var(--accent);">{{submitted}}</text><text class="sum-k">已提交</text></view>
+      <view class="sum-item"><text class="sum-v num">{{reviewed}}</text><text class="sum-k">已评阅</text></view>
+    </view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{roster}}" wx:key="studentId" class="row-item" bindtap="onTapRow" data-sid="{{item.studentId}}">
+      <view class="avatar-s">{{item.name[0]}}</view>
+      <view class="flex1" style="margin-left: 20rpx;">
+        <view style="font-size: 26rpx; font-weight: 500;">{{item.name}}</view>
+        <view class="t-sub">{{item.no}}</view>
+      </view>
+      <view class="col" style="align-items: flex-end;">
+        <view class="chip chip-{{item.status === '已签到' ? 'brand' : 'danger'}}">{{item.status}}</view>
+        <view class="num t-sub" style="margin-top: 6rpx;">{{item.time}}</view>
+      </view>
+    </view>
+    <view wx:if="{{roster.length === 0}}" style="padding: 80rpx; text-align: center; color: var(--ink-3);">暂无报名记录</view>
+  </view>
+
+  <view class="footer">
+    <button class="btn btn-ghost" bindtap="onShowQr">显示签到码</button>
+    <button class="btn btn-primary btn-full" bindtap="onExport">导出 CSV</button>
+  </view>
+  <view style="height: 160rpx;"></view>
+
+  <!-- 二维码弹层 -->
+  <view wx:if="{{qrModalVisible}}" class="qr-mask" bindtap="onCloseQr">
+    <view class="qr-card" catchtap="">
+      <view class="qr-title">活动签到码</view>
+      <view class="qr-sub">{{currentActTitle}}</view>
+      <image class="qr-img" src="{{qrImageUrl}}" mode="widthFix"/>
+      <view class="qr-code num" bindtap="onCopyCode">{{qrCode}}</view>
+      <view class="qr-tip">学生用微信扫一扫识别此二维码即可签到<view style="margin-top: 4rpx;">点击下方文字可复制活动码</view></view>
+      <view class="qr-actions">
+        <button class="btn btn-ghost" bindtap="onRefreshQr">刷新活动码</button>
+        <button class="btn btn-primary btn-full" bindtap="onCloseQr">完成</button>
+      </view>
+    </view>
+  </view>
+</view>
